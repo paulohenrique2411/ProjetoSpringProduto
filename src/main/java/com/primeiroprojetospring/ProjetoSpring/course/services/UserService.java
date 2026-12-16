@@ -36,9 +36,9 @@ public class UserService  {
             if(!userRepository.existsById(id)) throw new EmptyResultDataAccessException("Id not found for delete: " + id,0);
             userRepository.deleteById(id);
         } catch (EmptyResultDataAccessException e) {
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Could not find a user with this ID.");
         } catch (DataIntegrityViolationException e) {
-            throw new DataBaseException(e.getMessage());
+            throw new DataBaseException("User is linked to an order");
         }
     }
 
@@ -55,7 +55,7 @@ public class UserService  {
             updateData(entity, obj);
             return userRepository.save(entity);
         } catch (EntityNotFoundException e) {
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Could not find a user with this ID.");
         }
     }
 

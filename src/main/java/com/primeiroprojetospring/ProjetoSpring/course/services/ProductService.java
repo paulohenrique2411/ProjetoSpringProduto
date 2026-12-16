@@ -44,9 +44,9 @@ public class ProductService {
             if(!productRepository.existsById(id)) throw new EmptyResultDataAccessException("Id not found for delete: " + id,0);
             productRepository.deleteById(id);
         } catch (EmptyResultDataAccessException e) {
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Could not find a product with this ID.");
         } catch (DataIntegrityViolationException e) {
-            throw new DataBaseException(e.getMessage());
+            throw new DataBaseException("Product is linked to an order.");
         }
     }
 
@@ -57,9 +57,9 @@ public class ProductService {
             updateData(entity, obj);
             return productRepository.save(entity);
         } catch (EntityNotFoundException e) {
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Could not find a product with this ID.");
         } catch (DataIntegrityViolationException e) {
-            throw new DataBaseException(e.getMessage());
+            throw new DataBaseException("Product name is missing or already in use");
         }
     }
 
