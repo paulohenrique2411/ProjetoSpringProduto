@@ -8,6 +8,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,6 +19,8 @@ public class UserService  {
 
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public List<User> findAll(){
         return userRepository.findAll();
@@ -33,13 +36,15 @@ public class UserService  {
             if(!userRepository.existsById(id)) throw new EmptyResultDataAccessException("Id not found for delete: " + id,0);
             userRepository.deleteById(id);
         } catch (EmptyResultDataAccessException e) {
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Could not find a user with this ID.");
         } catch (DataIntegrityViolationException e) {
-            throw new DataBaseException(e.getMessage());
+            throw new DataBaseException("User is linked to an order");
         }
     }
 
     public User insert(User obj){
+        String hash = passwordEncoder.encode(obj.getPassword());
+        obj.setPassword(hash);
         return userRepository.save(obj);
     }
 
@@ -50,7 +55,7 @@ public class UserService  {
             updateData(entity, obj);
             return userRepository.save(entity);
         } catch (EntityNotFoundException e) {
-            throw new ResourceNotFoundException(e.getMessage());
+            throw new ResourceNotFoundException("Could not find a user with this ID.");
         }
     }
 

@@ -2,7 +2,6 @@ package com.primeiroprojetospring.ProjetoSpring.course.resources;
 
 import com.primeiroprojetospring.ProjetoSpring.course.entities.Product;
 import com.primeiroprojetospring.ProjetoSpring.course.services.ProductService;
-import jakarta.servlet.ServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -30,10 +29,22 @@ public class ProductResource {
         return ResponseEntity.ok().body(obj);
     }
 
-    @PutMapping
+    @PostMapping
     public ResponseEntity<Product> insert(@RequestBody Product obj){
         obj = service.insert(obj);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(obj.getId()).toUri();
         return ResponseEntity.created(uri).body(obj);
+    }
+
+    @DeleteMapping(value = "/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Long id){
+        service.delete(id);
+        return ResponseEntity.noContent().build();
+    }
+
+    @PutMapping(value = "/{id}")
+    public ResponseEntity<Product> update(@PathVariable Long id, @RequestBody Product obj){
+        obj = service.update(id, obj);
+        return ResponseEntity.ok().body(obj);
     }
 }

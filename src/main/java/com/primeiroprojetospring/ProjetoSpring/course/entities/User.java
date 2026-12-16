@@ -1,6 +1,7 @@
 package com.primeiroprojetospring.ProjetoSpring.course.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
@@ -18,6 +19,7 @@ public class User implements Serializable {
     private String      name;
     private String      email;
     private String      phone;
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
     private String      password;
 
     @JsonIgnore

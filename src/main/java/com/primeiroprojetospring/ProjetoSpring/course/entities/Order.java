@@ -3,11 +3,12 @@ package com.primeiroprojetospring.ProjetoSpring.course.entities;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.primeiroprojetospring.ProjetoSpring.course.entities.enums.OrderStatus;
 import jakarta.persistence.*;
-import org.springframework.web.bind.annotation.Mapping;
 
 import java.io.Serializable;
 import java.time.Instant;
-import java.util.*;
+import java.util.HashSet;
+import java.util.Objects;
+import java.util.Set;
 
 @Entity
 @Table(name = "tb_order")
