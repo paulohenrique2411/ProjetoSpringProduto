@@ -8,6 +8,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.dao.EmptyResultDataAccessException;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -18,6 +19,8 @@ public class UserService  {
 
     @Autowired
     private UserRepository userRepository;
+    @Autowired
+    private PasswordEncoder passwordEncoder;
 
     public List<User> findAll(){
         return userRepository.findAll();
@@ -40,6 +43,8 @@ public class UserService  {
     }
 
     public User insert(User obj){
+        String hash = passwordEncoder.encode(obj.getPassword());
+        obj.setPassword(hash);
         return userRepository.save(obj);
     }
 
