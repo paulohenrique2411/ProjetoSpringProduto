@@ -2,6 +2,7 @@ package com.primeiroprojetospring.ProjetoSpring.course.services;
 
 import com.primeiroprojetospring.ProjetoSpring.course.entities.Order;
 import com.primeiroprojetospring.ProjetoSpring.course.repositories.OrderRepository;
+import com.primeiroprojetospring.ProjetoSpring.course.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -20,6 +21,6 @@ public class OrderService {
 
     public Order findById(Long id){
         Optional<Order> obj =  OrderRepository.findById(id);
-        return obj.get();
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 }

@@ -24,7 +24,7 @@ public class CategoryService {
 
     public Category findById(Long id){
         Optional<Category> obj =  categoryRepository.findById(id);
-        return obj.get();
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 
     public Category insert( Category obj){

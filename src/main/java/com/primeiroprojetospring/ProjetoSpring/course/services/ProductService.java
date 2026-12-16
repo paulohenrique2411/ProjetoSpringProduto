@@ -3,6 +3,7 @@ package com.primeiroprojetospring.ProjetoSpring.course.services;
 import com.primeiroprojetospring.ProjetoSpring.course.entities.Product;
 import com.primeiroprojetospring.ProjetoSpring.course.repositories.ProductRepository;
 import com.primeiroprojetospring.ProjetoSpring.course.services.exceptions.IntegrityConstraintViolationException;
+import com.primeiroprojetospring.ProjetoSpring.course.services.exceptions.ResourceNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -23,7 +24,7 @@ public class ProductService {
 
     public Product findById(Long id){
         Optional<Product> obj =  ProductRepository.findById(id);
-        return obj.get();
+        return obj.orElseThrow(() -> new ResourceNotFoundException(id));
     }
 
     public Product insert(Product obj){
