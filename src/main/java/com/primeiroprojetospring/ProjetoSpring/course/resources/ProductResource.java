@@ -1,9 +1,7 @@
 package com.primeiroprojetospring.ProjetoSpring.course.resources;
 
 import com.primeiroprojetospring.ProjetoSpring.course.entities.Product;
-import com.primeiroprojetospring.ProjetoSpring.course.entities.User;
 import com.primeiroprojetospring.ProjetoSpring.course.services.ProductService;
-import jakarta.servlet.ServletRequest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

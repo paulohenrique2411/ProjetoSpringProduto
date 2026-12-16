@@ -4,7 +4,6 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.primeiroprojetospring.ProjetoSpring.course.entities.pk.OrderItemPK;
 import jakarta.persistence.EmbeddedId;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 import java.io.Serializable;
@@ -39,7 +38,7 @@ public class OrderItem implements Serializable {
         return id.getOrder();
     }
 
-    public void setOrder(Product product){
+    public void setProduct(Product product){
         id.setProduct(product);
     }
 

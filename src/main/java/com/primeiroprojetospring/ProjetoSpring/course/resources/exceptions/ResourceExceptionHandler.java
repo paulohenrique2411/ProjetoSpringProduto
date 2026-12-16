@@ -4,7 +4,6 @@ import com.primeiroprojetospring.ProjetoSpring.course.services.exceptions.DataBa
 import com.primeiroprojetospring.ProjetoSpring.course.services.exceptions.DataIntegrityException;
 import com.primeiroprojetospring.ProjetoSpring.course.services.exceptions.IntegrityConstraintViolationException;
 import com.primeiroprojetospring.ProjetoSpring.course.services.exceptions.ResourceNotFoundException;
-import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;

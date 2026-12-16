@@ -1,7 +1,5 @@
 package com.primeiroprojetospring.ProjetoSpring.course.entities.enums;
 
-import com.primeiroprojetospring.ProjetoSpring.course.entities.Order;
-
 public enum OrderStatus {
     WAITING_PAYMENT(1),
     PAID(2),
