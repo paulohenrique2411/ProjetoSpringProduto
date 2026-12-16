@@ -30,7 +30,7 @@ public class ProductResource {
         return ResponseEntity.ok().body(obj);
     }
 
-    @PutMapping
+    @PostMapping
     public ResponseEntity<Product> insert(@RequestBody Product obj){
         obj = service.insert(obj);
         URI uri = ServletUriComponentsBuilder.fromCurrentRequest().path("/{id}").buildAndExpand(obj.getId()).toUri();
